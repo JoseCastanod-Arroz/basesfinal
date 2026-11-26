@@ -13,6 +13,7 @@ otros usuarios que pueden estar en otros nodos.
 ├── docker/
 │   ├── init-db.sh              # Corre el instalador SQL (1.ª vez)
 │   └── init-rol-app.sh         # Crea el rol 'app' y sus permisos (1.ª vez)
+├── inicializar.sh              # Inicializa todo en un solo comando (sin Docker)
 ├── main.py                     # Punto de entrada: python3 main.py
 ├── requirements.txt            # Driver de PostgreSQL (psycopg)
 ├── .env.example                # Variables de conexión (copiar a .env)
@@ -89,6 +90,25 @@ docker exec -it red_musical_db psql -U app -d red_musical
 > nodos (`tumbar_nodo`) funciona de verdad (un superusuario ignora los
 > permisos de schema). El rol `red` queda disponible por si necesitas tareas
 > de administración.
+
+---
+
+## Inicialización automática (sin Docker, un solo comando)
+
+Si tienes PostgreSQL local corriendo, el script hace todo de una vez: crea la
+base, carga el SQL, crea el rol `app` con sus permisos y genera el `.env`.
+
+```bash
+./inicializar.sh
+```
+
+Requiere poder usar `sudo -u postgres`. Al terminar, solo queda arrancar la app:
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python3 main.py
+```
 
 ---
 
