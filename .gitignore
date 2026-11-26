@@ -1,0 +1,19 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# --- Configuración local (NO subir credenciales) ---
+.env
+
+# --- Base de datos temporal de pruebas ---
+.pgtmp/
+
+# --- Editores / SO ---
+.vscode/
+.idea/
+*.swp
+.DS_Store

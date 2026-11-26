@@ -1,0 +1,6 @@
+.pgtmp/
+.venv/
+__pycache__/
+*.pyc
+.env
+.git/

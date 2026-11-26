@@ -1,0 +1,38 @@
+# Red social musical distribuida — contenedor listo para ejecutar.
+#
+#   docker compose up -d        # levanta la base y carga todo el SQL
+#   docker compose logs -f db   # ver la instalación
+#   docker compose down         # apagar (conserva los datos)
+#   docker compose down -v      # apagar y BORRAR los datos (empezar de cero)
+#
+# La base queda accesible en localhost:5432
+#   base: red_musical   usuario: red   contraseña: red
+
+services:
+  db:
+    image: postgres:16
+    container_name: red_musical_db
+    environment:
+      POSTGRES_DB: red_musical
+      POSTGRES_USER: red
+      POSTGRES_PASSWORD: red
+    ports:
+      # host:contenedor — usamos 5433 en el host para no chocar con un
+      # PostgreSQL local que ya ocupe el 5432.
+      - "5433:5432"
+    volumes:
+      # El SQL del proyecto, disponible dentro del contenedor en /sql.
+      - ./sql:/sql:ro
+      # Scripts que corren la primera vez que arranca la base (orden alfabético).
+      - ./docker/init-db.sh:/docker-entrypoint-initdb.d/00-init.sh:ro
+      - ./docker/init-rol-app.sh:/docker-entrypoint-initdb.d/01-rol-app.sh:ro
+      # Datos persistentes entre reinicios.
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U red -d red_musical"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db_data:

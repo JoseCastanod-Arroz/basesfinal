@@ -1,0 +1,5 @@
+# Driver de PostgreSQL. Basta con uno de los dos.
+# Recomendado (psycopg 3):
+psycopg[binary]>=3.1
+# Alternativa (psycopg 2), descomenta si prefieres:
+# psycopg2-binary>=2.9
